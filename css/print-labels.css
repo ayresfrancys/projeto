@@ -1,0 +1,57 @@
+.print-container {
+  display: none;
+}
+@media print {
+  @page {
+    size: 100mm 95mm;
+    margin: 0;
+  }
+  body {
+    background: white;
+    color: black;
+  }
+  .container {
+    display: none !important;
+  }
+  .print-container {
+    display: block;
+    width: 100mm;
+  }
+  .etiqueta {
+    width: 90mm;
+    min-height: 85mm;
+    margin: 5mm auto;
+    padding: 3mm;
+    border: 1px solid black;
+    break-inside: avoid;
+    break-after: page;
+    font:
+      10pt/1.2 Arial,
+      sans-serif;
+  }
+  .etiqueta:last-child {
+    break-after: auto;
+  }
+  .etiqueta-titulo {
+    text-align: center;
+    font-size: 15pt;
+    font-weight: bold;
+    margin-bottom: 2mm;
+  }
+  .etiqueta-campo {
+    display: grid;
+    grid-template-columns: 31mm minmax(0, 1fr);
+    gap: 2mm;
+    margin-bottom: 1mm;
+    align-items: baseline;
+  }
+  .etiqueta-label {
+    font-weight: bold;
+  }
+  .etiqueta-valor {
+    border-bottom: 1px solid black;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+}
+

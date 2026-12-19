@@ -1,0 +1,30 @@
+@media print {
+  .remainder-label-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 2mm 0;
+    table-layout: fixed;
+  }
+  .remainder-label-table th,
+  .remainder-label-table td {
+    padding: 0.6mm 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .remainder-label-table th:last-child,
+  .remainder-label-table td:last-child {
+    text-align: right;
+    width: 40%;
+  }
+  .remainder-label-table thead {
+    border-bottom: 1px solid black;
+  }
+  .remainder-label-table tfoot {
+    border-top: 1px solid black;
+    font-weight: bold;
+  }
+  .etiqueta-total .etiqueta-titulo {
+    font-size: 13pt;
+  }
+}
+

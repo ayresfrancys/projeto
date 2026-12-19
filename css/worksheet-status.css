@@ -1,0 +1,31 @@
+/* Automatic handoff to the matching pending line in the next job */
+.auto-next-status {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+#fileTabs .auto-next-status {
+  flex: 1 1 100%;
+}
+
+/* Editable shortage indicator inside the actual Part input. */
+.product-table .part-input.part-input-missing {
+  color: #a32020;
+  font-weight: 800;
+  border-color: #e6a3a3;
+  background: #fff0f0;
+}
+@media screen and (min-width: 1101px) {
+  .product-table .col-0 {
+    width: max(145px, 11%);
+  }
+  .product-table .part-input.part-input-missing {
+    text-align: left;
+  }
+}
+

@@ -1,0 +1,248 @@
+/* Multi-lot allocation, retaining the original light palette. */
+.lot-rows {
+  display: grid;
+  gap: 4px;
+}
+.lot-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+  gap: 3px;
+  align-items: center;
+}
+.product-table .lot-row input {
+  border: 1px solid var(--line) !important;
+  background: var(--field) !important;
+}
+.product-table .lot-add,
+.product-table .lot-remove {
+  min-height: 26px;
+  padding: 2px 6px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.lot-add {
+  margin-top: 4px;
+}
+.lot-status {
+  font-size: 11px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.lot-status[data-state="matched"] {
+  color: #17643e;
+}
+.lot-status[data-state="pending"] {
+  color: #855600;
+}
+.lot-status[data-state="error"] {
+  color: #a13232;
+}
+@media screen and (min-width: 1101px) {
+  .product-table .col-6 {
+    width: 240px;
+  }
+  .product-table {
+    min-width: 1400px;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .product-table td:nth-child(7) {
+    grid-column: 1/-1;
+  }
+  .product-table .lot-add,
+  .product-table .lot-remove {
+    min-height: 44px;
+  }
+}
+
+/* Independent imported-file worksheets */
+.file-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 6px 6px 0;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.file-tabs button {
+  flex: 0 0 auto;
+  max-width: 280px;
+  min-height: 38px;
+  border-radius: 6px 6px 0 0;
+  font-size: 13px;
+}
+.file-tabs button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Cross-worksheet product matches */
+.product-table tbody tr.shared-product {
+  background: #fff1a8 !important;
+}
+.product-table tbody tr.shared-product td:first-child {
+  border-left: 4px solid #d5a500;
+}
+.shared-product-badge {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #684b00;
+  overflow-wrap: anywhere;
+  margin-top: 3px;
+}
+.shared-legend {
+  background: #fff1a8;
+  border: 1px solid #d5a500;
+  color: #684b00;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.product-table tbody tr.shared-product.pick-done {
+  box-shadow: inset 0 -3px #668a75;
+}
+
+.list-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+.list-tools button {
+  min-height: 36px;
+}
+.file-tabs button {
+  white-space: normal;
+}
+.shared-product.pick-done td:first-child {
+  border-left-color: #668a75;
+}
+
+/* Compact inline production indicators */
+@media screen {
+  .desk-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 0;
+    padding: 6px 10px;
+    margin-bottom: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  .desk-metrics > div {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    white-space: nowrap;
+  }
+  .desk-metrics > div:first-child {
+    padding-left: 0;
+  }
+  .desk-metrics small {
+    font-size: 11px;
+  }
+  .desk-metrics strong {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .desk-metrics progress {
+    display: none;
+  }
+}
+@media screen and (max-width: 600px) {
+  .desk-metrics {
+    padding: 5px 8px;
+    gap: 4px 12px;
+  }
+  .desk-metrics > div {
+    padding: 0;
+  }
+}
+
+/* Unified worksheet title and inline indicators */
+@media screen {
+  .desk-section-title {
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    padding: 6px 10px;
+  }
+  .worksheet-title {
+    white-space: nowrap;
+  }
+  .desk-section-title .desk-metrics {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    gap: 4px 16px;
+  }
+  .desk-section-title .desk-metrics > div {
+    background: transparent;
+    padding: 0;
+  }
+  .desk-section-title .desk-metrics small {
+    display: inline;
+    letter-spacing: normal;
+  }
+}
+
+/* Compact imported-file toolbar */
+.file-tabs {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 4px 6px;
+  margin-bottom: 6px;
+  overflow: visible;
+}
+.file-tab-buttons {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.file-tabs .list-tools {
+  margin-left: auto;
+  padding: 0;
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.file-tabs button {
+  min-height: 30px;
+  padding: 4px 9px;
+  font-size: 12px;
+  border-radius: 4px;
+}
+.file-tabs .list-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+#saveStatus {
+  color: var(--muted);
+}
+@media screen and (max-width: 600px) {
+  .file-tabs .list-tools {
+    margin-left: 0;
+  }
+  .file-tabs button {
+    min-height: 44px;
+  }
+}
+

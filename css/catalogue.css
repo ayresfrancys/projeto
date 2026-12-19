@@ -1,0 +1,17 @@
+.catalog-stock {
+  background: #eef3f8;
+  color: #355c82;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+  font-size: 0.85rem;
+}
+#catalogFile {
+  width: 100%;
+  min-width: 0;
+  height: auto;
+}
+#catalogStatus {
+  overflow-wrap: anywhere;
+}
+

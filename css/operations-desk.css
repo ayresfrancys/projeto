@@ -1,0 +1,295 @@
+/* Operations desk: original light palette, redesigned workspace. */
+@media screen {
+  html {
+    scroll-padding-top: 0;
+  }
+  .container {
+    max-width: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-areas: "nav main" "footer footer";
+    gap: 0;
+  }
+  .desk-section-title small {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .desk-nav {
+    grid-area: nav;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 8px;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .desk-nav a {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 12px 9px;
+    border-radius: 4px;
+  }
+  .desk-nav a:hover,
+  .desk-nav a:focus-visible {
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .desk-main {
+    grid-area: main;
+    min-width: 0;
+    padding: 10px;
+  }
+  .info-footer {
+    grid-area: footer;
+    border-radius: 0;
+  }
+  .user-info,
+  .rack-panel,
+  .summary {
+    border-radius: 5px;
+    padding: 10px;
+    margin: 0 0 10px;
+    box-shadow: none;
+  }
+  .production-info {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .room-operator-field {
+    grid-column: span 2;
+  }
+  .changeover-field {
+    grid-column: span 2;
+  }
+  .desk-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .desk-metrics > div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 8px 12px;
+    display: grid;
+    gap: 3px;
+  }
+  .desk-metrics small {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .desk-metrics strong {
+    font-size: 22px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .desk-metrics progress {
+    width: 100%;
+    height: 7px;
+    accent-color: var(--accent);
+  }
+  .desk-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 10px;
+    align-items: start;
+  }
+  .desk-products,
+  .desk-side {
+    min-width: 0;
+  }
+  .desk-section-title {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .desk-side .rack-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-side .rack-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .desk-side .rack-grid {
+    gap: 4px;
+  }
+  .desk-side .rack-cell {
+    min-height: 54px;
+  }
+  .desk-side .rack-help {
+    font-size: 12px;
+  }
+  .product-table-scroll {
+    max-height: 58vh;
+    overflow: auto;
+    border-radius: 0;
+  }
+  .product-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+  .summary {
+    position: sticky;
+    bottom: 0;
+    z-index: 8;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    box-shadow: 0 -2px 8px #23324615;
+  }
+  .summary-buttons {
+    margin: 0;
+    align-items: center;
+  }
+  .summary-item {
+    padding: 5px;
+    border-radius: 4px;
+  }
+  .summary-value {
+    font-size: 22px;
+  }
+  .add-card-button {
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-top: 6px;
+  }
+}
+@media screen and (min-width: 1101px) {
+  .production-info input:not([type="radio"]):not([type="checkbox"]),
+  .production-info select {
+    height: 34px;
+    font-size: 13px;
+  }
+  .production-info button,
+  .room-choice span,
+  .action-choice span {
+    min-height: 34px;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .product-table {
+    min-width: 1180px;
+  }
+}
+@media screen and (max-width: 1100px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "main" "footer";
+  }
+  .desk-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .desk-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .production-info {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-table-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .summary {
+    position: static;
+  }
+}
+@media screen and (max-width: 600px) {
+  .production-info,
+  .summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-operator-field,
+  .changeover-field {
+    grid-column: auto;
+  }
+  .desk-metrics > div {
+    padding: 7px;
+  }
+  .desk-metrics strong {
+    font-size: 18px;
+  }
+  .desk-section-title small {
+    display: none;
+  }
+}
+
+@media screen {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "main" "footer";
+  }
+  .desk-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0 10px;
+    gap: 4px;
+  }
+  .desk-nav button {
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 18px;
+  }
+  .desk-nav button[aria-selected="true"] {
+    border-bottom-color: var(--accent);
+    background: var(--soft);
+    color: var(--accent);
+  }
+  .desk-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .summary-buttons {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .summary-buttons .add-card-button {
+    margin: 0;
+  }
+  #rackGrid {
+    max-width: none;
+    grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  }
+  #rackPanel .rack-content {
+    max-height: 420px;
+    overflow: auto;
+  }
+}
+@media screen and (max-width: 600px) {
+  .desk-nav button {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+  .desk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summary-buttons button {
+    padding: 6px;
+    font-size: 12px;
+  }
+}
+

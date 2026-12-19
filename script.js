@@ -1,0 +1,31 @@
+// Entrada do aplicativo: registra os eventos e restaura os dados na ordem original.
+import { atualizarResumo } from "./js/cards.js";
+import { initCardEvents, initMixEvents } from "./js/card-events.js";
+import { initProductionEvents, atualizarInfoUsuario } from "./js/production.js";
+import { initPrintingEvents } from "./js/printing.js";
+import { initRackEvents, refreshPickState } from "./js/rack.js";
+import { initCatalogueEvents } from "./js/catalogue.js";
+import { initWorksheetView, initSharedProducts, initWorksheetActions } from "./js/worksheets.js";
+import { initNavigation } from "./js/navigation.js";
+import { initStorage } from "./js/storage.js";
+import { initExcelExport } from "./js/excel-export.js";
+import { initStock } from "./js/stock.js";
+import { initRequirements } from "./js/requirements.js";
+
+initCardEvents();
+initProductionEvents();
+initPrintingEvents();
+initRackEvents();
+atualizarResumo();
+atualizarInfoUsuario();
+refreshPickState();
+initWorksheetView();
+initCatalogueEvents();
+initSharedProducts();
+initNavigation();
+initStorage();
+initWorksheetActions();
+initExcelExport();
+initStock();
+initMixEvents();
+initRequirements();

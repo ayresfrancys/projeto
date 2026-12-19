@@ -1,0 +1,15 @@
+/* Entrada de estilos. A ordem dos imports preserva a cascata original. */
+@import url("./css/base.css");
+@import url("./css/print-labels.css");
+@import url("./css/catalogue.css");
+@import url("./css/product-table.css");
+@import url("./css/operations-desk.css");
+@import url("./css/lots-and-jobs.css");
+@import url("./css/worksheet-layout.css");
+@import url("./css/rack-locator.css");
+@import url("./css/print-remainders.css");
+@import url("./css/requirements.css");
+@import url("./css/job-dialog.css");
+@import url("./css/worksheet-status.css");
+@import url("./css/material-edit-dialog.css");
+@import url("./css/job-sequence.css");

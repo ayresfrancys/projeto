@@ -1,0 +1,501 @@
+/* Compact product table */
+.container {
+  max-width: 1800px;
+}
+.product-table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+.product-table {
+  width: 100%;
+  min-width: 1280px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 13px;
+}
+.product-table th,
+.product-table td {
+  border: 1px solid var(--line);
+  padding: 4px;
+  vertical-align: middle;
+  text-align: left;
+}
+.product-table th {
+  background: #e3ebf5;
+  color: var(--ink);
+  font-weight: 700;
+}
+.product-table .item-card {
+  display: table-row;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.product-table td > label:not(.pick-check-label) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.product-table input:not([type="checkbox"]):not([type="radio"]) {
+  width: 100%;
+  height: 32px;
+  padding: 3px 5px;
+  font-size: 13px;
+  border-radius: 3px;
+}
+.product-table input[type="number"],
+.product-table .resto-input {
+  text-align: right;
+}
+.product-table .catalog-stock {
+  padding: 2px;
+  background: none;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.product-table .catalog-stock > div + div {
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+  padding-top: 3px;
+}
+.product-table .pick-check-label {
+  justify-content: center;
+}
+.product-table .pick-location {
+  display: block;
+  font-size: 10px;
+  text-align: center;
+}
+.product-table .remove-card-button {
+  min-height: 30px;
+  padding: 2px 8px;
+  font-size: 18px;
+}
+.product-table .card-error {
+  font-size: 11px;
+}
+.product-table .item-card.pick-current {
+  outline-offset: -2px;
+}
+
+.product-table .col-0 {
+  width: 75px;
+}
+.product-table .col-1 {
+  width: 230px;
+}
+.product-table .col-2 {
+  width: 110px;
+}
+.product-table .col-3 {
+  width: 75px;
+}
+.product-table .col-4 {
+  width: 105px;
+}
+.product-table .col-5 {
+  width: 145px;
+}
+.product-table .col-6 {
+  width: 115px;
+}
+.product-table .col-7 {
+  width: 130px;
+}
+.product-table .col-8 {
+  width: 85px;
+}
+.product-table .col-9 {
+  width: 100px;
+}
+.product-table .col-10 {
+  width: 75px;
+}
+.product-table .col-11 {
+  width: 55px;
+}
+
+/* Mobile and tablet: keep the same editable rows, present them as cards. */
+@media screen and (max-width: 1100px) {
+  .container {
+    max-width: 900px;
+  }
+  .table-container {
+    min-width: 0;
+  }
+  .product-table-scroll {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+  }
+  .product-table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+  .product-table colgroup {
+    display: none;
+  }
+  .product-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .product-table tbody {
+    display: grid;
+    gap: 14px;
+  }
+  .product-table .item-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 2px 8px #2332460d;
+  }
+  .product-table .item-card.pick-done {
+    border-left: 5px solid #668a75;
+  }
+  .product-table td {
+    display: block;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+  .product-table td:nth-child(2),
+  .product-table td:nth-child(6),
+  .product-table td:nth-child(8) {
+    grid-column: 1 / -1;
+  }
+  .product-table td:nth-child(6):has(.catalog-stock[hidden]) {
+    display: none;
+  }
+  .product-table td:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .product-table td:nth-child(3) {
+    grid-row: 3;
+    grid-column: 1;
+  }
+  .product-table td:nth-child(9) {
+    grid-row: 3;
+    grid-column: 2;
+  }
+  .product-table td > label:not(.pick-check-label) {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+  .product-table td > label:not(.pick-check-label),
+  .product-table td[data-mobile-label]::before {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .product-table td[data-mobile-label]::before {
+    content: attr(data-mobile-label);
+  }
+  .product-table input:not([type="checkbox"]):not([type="radio"]) {
+    height: 48px;
+    font-size: 16px;
+    padding: 8px;
+    border-radius: 8px;
+  }
+  .product-table .catalog-stock {
+    padding: 8px;
+    background: var(--soft);
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .product-table .pick-check-label {
+    min-height: 48px;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+  .product-table .pick-check-label::after {
+    content: "ITEM CHECKED";
+  }
+  .product-table .pick-checkbox {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+  }
+  .product-table .pick-location {
+    font-size: 12px;
+    text-align: left;
+  }
+  .product-table .remove-card-button {
+    width: 100%;
+    min-height: 48px;
+    font-size: 15px;
+    color: #a13232;
+  }
+  .product-table .remove-card-button::after {
+    content: " REMOVE";
+  }
+  .product-table .card-error {
+    font-size: 13px;
+  }
+  .rack-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .rack-controls button {
+    grid-column: 1 / -1;
+  }
+  .rack-controls:has(#catalogFile) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  button {
+    min-height: 48px;
+  }
+  input,
+  select,
+  button {
+    touch-action: manipulation;
+  }
+}
+@media screen and (max-width: 600px) {
+  .container {
+    padding: 10px;
+  }
+  .production-info {
+    gap: 12px;
+  }
+  .room-operator-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-choice-group,
+  .action-choice-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .action-choice-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .rack-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rack-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rack-grid {
+    gap: 6px;
+  }
+  .rack-cell {
+    min-height: 60px;
+  }
+  .summary-buttons {
+    gap: 8px;
+  }
+}
+
+/* Compact touch-friendly product cards; desktop and print unchanged. */
+@media screen and (max-width: 1100px) {
+  .product-table tbody {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+  .product-table .item-card {
+    width: 100%;
+    max-width: 480px;
+    justify-self: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 10px;
+    padding: 10px;
+    align-items: end;
+  }
+  .product-table td:nth-child(n) {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .product-table td:nth-child(1) {
+    grid-area: 1 / 1;
+  }
+  .product-table td:nth-child(2) {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .product-table td:nth-child(3) {
+    grid-area: 3 / 1;
+  }
+  .product-table td:nth-child(9) {
+    grid-area: 3 / 2;
+  }
+  .product-table td:nth-child(4) {
+    grid-area: 4 / 1;
+  }
+  .product-table td:nth-child(5) {
+    grid-area: 4 / 2;
+  }
+  .product-table td:nth-child(10) {
+    grid-area: 1 / 2;
+  }
+  .product-table td:nth-child(6) {
+    grid-column: 1 / -1;
+  }
+  .product-table td:nth-child(7) {
+    grid-column: 1;
+  }
+  .product-table td:nth-child(8) {
+    grid-column: 2;
+  }
+  .product-table td > label:not(.pick-check-label),
+  .product-table td[data-mobile-label]::before {
+    font-size: 0.69rem;
+    margin-bottom: 3px;
+  }
+  .product-table input:not([type="checkbox"]):not([type="radio"]) {
+    height: 40px;
+    padding: 5px 7px;
+    font-size: 16px;
+    border-radius: 6px;
+  }
+  .product-table
+    :is(.qty-input, .pack-size-input, .total-bags-input, .resto-input) {
+    max-width: 140px;
+  }
+  .product-table .pack-size-badge {
+    font-size: 0.58rem;
+    padding: 1px 3px;
+  }
+  .product-table .pick-check-label,
+  .product-table .remove-card-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .product-table .pick-checkbox {
+    width: 22px;
+    height: 22px;
+  }
+  .product-table .catalog-stock {
+    padding: 5px;
+    font-size: 12px;
+  }
+}
+
+/* Hide native number spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Compact financial-style desktop table */
+@media screen and (min-width: 1101px) {
+  .product-table {
+    font-size: 13px;
+  }
+  .product-table th,
+  .product-table td {
+    border: 0;
+    border-bottom: 1px solid #e1e5e9;
+    padding: 3px 6px;
+  }
+  .product-table th {
+    background: #e7ebef;
+    padding: 9px 6px;
+  }
+  .product-table tbody tr:nth-child(odd) {
+    background: #fff;
+  }
+  .product-table tbody tr:nth-child(even) {
+    background: #f0f2f4;
+  }
+  .product-table tbody tr:hover {
+    background: #e6edf5;
+  }
+  .product-table tbody tr.pick-done {
+    background: #e5eee9;
+  }
+  .product-table input:not([type="checkbox"]):not([type="radio"]) {
+    height: 27px;
+    padding: 3px 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 3px;
+  }
+  .product-table
+    input:not([readonly]):not([type="checkbox"]):not([type="radio"]):focus {
+    background: #fff;
+    border-color: #4778ad;
+    outline: none;
+    box-shadow: 0 0 0 1px #4778ad;
+  }
+  .product-table .part-input {
+    color: #2563eb;
+    font-weight: 700;
+  }
+  .product-table input[type="number"],
+  .product-table .resto-input {
+    font-weight: 700;
+    text-align: right;
+  }
+  .product-table .pick-checkbox {
+    width: 16px;
+    height: 16px;
+  }
+  .product-table .remove-card-button {
+    background: transparent;
+    border: 0;
+    min-height: 27px;
+    padding: 2px 6px;
+  }
+}
+
+/* Item checked beside Part Number */
+.product-table .col-0 {
+  width: 125px;
+}
+.product-table .part-check-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.product-table .part-check-row .part-input {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.product-table .part-check-row .pick-check-label {
+  flex: 0 0 auto;
+  margin: 0;
+}
+.product-table .part-check-row .pick-checkbox {
+  margin: 0;
+  cursor: pointer;
+}
+.product-table .part-check-row .pick-check-label::after {
+  content: none;
+}
+@media screen and (max-width: 1100px) {
+  .product-table .part-check-row .pick-check-label {
+    min-height: 40px;
+    min-width: 32px;
+    justify-content: center;
+  }
+  .product-table td:nth-child(11) {
+    grid-column: 1 / -1;
+  }
+}
+

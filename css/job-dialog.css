@@ -1,0 +1,62 @@
+/* Job number / worksheet naming dialog */
+.worksheet-name-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: 100%;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 16px 48px #17233340;
+}
+.worksheet-name-dialog::backdrop {
+  background: #17233380;
+}
+.worksheet-name-dialog h2 {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: var(--accent);
+}
+.worksheet-name-dialog p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.worksheet-name-dialog label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.worksheet-name-dialog textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--field);
+  font-family: inherit;
+  font-size: 16px;
+  resize: vertical;
+}
+.worksheet-name-dialog .worksheet-name-error {
+  color: #a32020;
+  margin: 7px 0;
+  min-height: 1.4em;
+}
+.worksheet-name-dialog textarea[aria-invalid="true"] {
+  border-color: #a32020;
+}
+.worksheet-name-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.worksheet-name-actions .worksheet-name-confirm {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+

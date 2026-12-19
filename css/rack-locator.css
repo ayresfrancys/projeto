@@ -1,0 +1,70 @@
+/* Compact rack locator within Product Worksheet */
+@media screen {
+  #worksheetPanel #rackPanel {
+    padding: 8px 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+  }
+  #rackPanel h3 {
+    font-size: 13px;
+    margin: 0 0 8px;
+  }
+  #rackPanel.is-collapsed h3 {
+    margin: 0;
+  }
+  #rackPanel button {
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  #rackPanel .rack-controls {
+    grid-template-columns: minmax(65px, 100px) minmax(0, 1fr) auto;
+    gap: 6px;
+  }
+  #rackPanel .rack-controls input,
+  #rackPanel .rack-controls select {
+    height: 34px;
+    font-size: 14px;
+  }
+  #rackPanel .rack-controls button {
+    grid-column: auto;
+  }
+  #rackPanel .rack-status {
+    font-size: 11px;
+    margin: 6px 0;
+  }
+  #rackPanel #rackGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 640px;
+    gap: 4px;
+  }
+  #rackPanel .rack-cell {
+    min-height: 38px;
+    gap: 2px;
+    padding: 3px;
+  }
+  #rackPanel .rack-box {
+    padding: 2px;
+    font-size: 10px;
+  }
+  #rackPanel .rack-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #rackPanel .rack-actions button {
+    flex: 0 1 auto;
+  }
+}
+@media screen and (max-width: 600px) {
+  #rackPanel .rack-controls {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+  #rackPanel .rack-controls button {
+    grid-column: 1 / -1;
+  }
+  #rackPanel button {
+    min-height: 44px;
+  }
+}
+
